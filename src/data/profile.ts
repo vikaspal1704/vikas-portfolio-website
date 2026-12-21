@@ -116,7 +116,7 @@ export const profile = {
 export const faqs: { q: string; a: string }[] = [
   {
     q: 'Who is Vikas Pal?',
-    a: 'Vikas Pal is a software engineer working across applied AI and fintech, based in Ahmedabad, India. He is a Software Development Engineer (SDE) at ViewTrade, where he took a white-label trading platform from idea to product and built it full-stack; it merged 7 frontend codebases into one and serves 300+ advisory and retail clients. He also built the developer portal that makes onboarding smooth for broker firms. He is open to Forward Deployed Engineer and Applied AI roles.',
+    a: 'Vikas Pal is a software engineer working across applied AI and fintech, based in Ahmedabad, India. He is a Software Developer-1 at ViewTrade, where he took a white-label trading platform from idea to product and built it full-stack; it merged 7 frontend codebases into one and serves 300+ advisory and retail clients. He also built the developer portal that makes onboarding smooth for broker firms. He is open to Forward Deployed Engineer and Applied AI roles.',
   },
   {
     q: 'What AI work has Vikas Pal shipped?',
@@ -141,7 +141,7 @@ export const roles: Role[] = [
     id: 'viewtrade',
     company: 'ViewTrade Holding Corp.',
     companyUrl: 'https://viewtrade.com',
-    title: 'Software Development Engineer (SDE)',
+    title: 'Software Developer-1',
     start: 'Aug 2025',
     end: null,
     location: 'GIFT City, Gandhinagar',
@@ -212,7 +212,7 @@ export const projects: Project[] = [
     signal: 'Exchange-grade matching with real latency numbers and proven determinism.',
     stats: [
       { label: 'in browser', value: '~2M cmds/s' },
-      { label: 'native p50', value: '220–320 ns' },
+      { label: 'native p50', value: '220–420 ns' },
       { label: 'native p99', value: '0.9–1.3 µs' },
       { label: 'diff-tested', value: '1.5M cmds' },
     ],
@@ -408,6 +408,79 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+export interface OfferPackage {
+  name: string;
+  what: string;
+  time: string;
+  price: string;
+}
+
+/**
+ * Freelance offer, rendered as its own page at /work-with-me/.
+ * Prices are in USD and set by Vikas.
+ */
+export const offer = {
+  path: 'work-with-me/',
+  seoTitle: 'AI agents that turn tickets into PRs',
+  heading: 'I build AI agents that turn your tickets into reviewed pull requests',
+  description:
+    'Vikas Pal sets up coding agents that turn small Jira or Linear tickets into tested pull requests your team reviews. Fixed prices in USD.',
+  intro:
+    'I’m a software engineer in India with 4 years of production work in TypeScript, Python and real-time trading systems. I set up coding agents that pick up small tickets from Jira or Linear, write the fix with tests, and open a pull request your team reviews and merges. Nothing merges without a human.',
+  forWho: [
+    'Software teams of 5 to 50 engineers on GitHub with Jira or Linear, a backlog of small bugs and chores, and no time to build agent tooling themselves.',
+    'Founders and CTOs who want AI coding agents working in their repos safely, with guardrails, not a demo.',
+    'Data and analytics products that need a real-time dashboard over WebSockets that recovers cleanly after dropped connections.',
+  ],
+  notFit: 'Not a fit: brokerages, order-management or trading-risk systems. I don’t take that work while I’m employed in the field.',
+  packages: [
+    {
+      name: 'Agent readiness review',
+      what: 'I read your repos, ticket history and CI, then send a written plan: which ticket types an agent can handle, the guardrails you need, and a build order.',
+      time: '1 week',
+      price: '$400 fixed',
+    },
+    {
+      name: 'Ticket-to-PR agent pilot',
+      what: 'A working pipeline: ticket event, GitHub Actions job, a coding agent in a sandbox, a draft PR with tests, and a comment back on the ticket. Two ticket types, routing config, a runbook and a handover call.',
+      time: '4 weeks',
+      price: '$1,600 fixed',
+    },
+    {
+      name: 'Custom agent or real-time build',
+      what: 'An internal LLM agent, an eval and tracing setup, or a WebSocket dashboard, scoped after a review.',
+      time: '3 to 6 weeks',
+      price: 'From $2,000 fixed',
+    },
+    {
+      name: 'Ongoing help',
+      what: 'Fixes, new agent types and upkeep after a build.',
+      time: 'Monthly',
+      price: '$40 an hour, up to 10 hours a week, or 20 hours a month for $800',
+    },
+  ] as OfferPackage[],
+  reviewCredit: 'The review fee comes off the pilot price if you go ahead within 30 days.',
+  steps: [
+    'A 30-minute call to see your repos, tickets and goals.',
+    'A fixed quote with scope, dates and what done means, in writing.',
+    '50% up front, 50% on delivery, invoiced in USD.',
+    'Progress notes twice a week, and a short demo at the end of each week.',
+    'Everything is yours: code, config and docs live in your repos.',
+  ],
+  guardrails: [
+    'The agent opens pull requests only. It can’t push to main or merge.',
+    'Tokens are scoped to the repos and permissions the job needs, nothing more.',
+    'Agents run in a sandboxed container with no access to production data.',
+    'Every agent action is logged on the ticket and in the PR.',
+  ],
+  proof: [
+    'Arena, a Rust matching engine that runs in the browser at about 2 million commands a second, differential-tested against an independent engine on 1.5 million random commands.',
+    'At Zeus Learning I ran an AI test platform at about 50,000 requests a day with 99.9% uptime, and semantic caching cut its LLM costs by about 40%.',
+  ],
+  hours:
+    'I work async, with live overlap from 9 to 11:30 PM India time on weekdays, which is 10:30 AM to 1 PM US Eastern, plus Saturdays.',
+};
 
 export const skills: Skill[] = [
   { name: 'Matching engines / CLOB', group: 'Trading systems', evidence: ['arena', 'mini-matching-engine'] },
