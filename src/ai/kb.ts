@@ -98,7 +98,7 @@ function curatedDocs(): Doc[] {
       title: 'Low-latency and performance work',
       answer: [
         `Arena is the main evidence. A dependency-free Rust engine running a seeded exchange-like mix of 60% limits, 25% cancels and 15% markets:`,
-        `- Native, one core: 2.4–3.7M commands/s, p50 ≈ 220–320 ns, p99 ≈ 0.9–1.3 µs; 1.4–1.9M commands/s natively on a 1M-order book`,
+        `- Native, one core: 2.4–3.7M commands/s, p50 ≈ 220–320 ns, p99 ≈ 0.9–1.3 µs on a 2.1 GHz cloud VM; 1.8–2.3M commands/s, p50 ≈ 400–420 ns on a second 2.8 GHz VM; 1.4–1.9M commands/s natively on a 1M-order book`,
         `- About 2M commands/s (2.1–2.5M) as WebAssembly in the browser. The hero at the top of this page measures it on your machine.`,
         `- Profiling showed the latency tail came from page faults on freshly grown vectors, not from matching; preallocating and pre-touching fixed it.`,
         `- Next on his roadmap: a flat price-indexed level array, intrusive per-level order lists, and core pinning.`,

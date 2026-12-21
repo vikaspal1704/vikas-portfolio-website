@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { evidenceRef, faqs, profile, projects, roles, skills, yearsExperience, type Project } from '../data/profile';
+import { evidenceRef, faqs, offer, profile, projects, roles, skills, yearsExperience, type Project } from '../data/profile';
 
 /** Adds `.in` to `.reveal` elements as they scroll into view. */
 export function useReveal() {
@@ -304,6 +304,7 @@ export function Settle({ onAsk }: { onAsk: (q: string) => void }) {
           <a className="btn" href={profile.links.github} target="_blank" rel="noreferrer">GitHub ↗</a>
           {profile.resumeUrl && <a className="btn" href={profile.resumeUrl} target="_blank" rel="noreferrer">Résumé (PDF)</a>}
           {profile.calendarUrl && <a className="btn" href={profile.calendarUrl} target="_blank" rel="noreferrer">Book a call ↗</a>}
+          <a className="btn" href={offer.path}>Hire me for an AI agent build</a>
           <button className="btn ai-btn" onClick={() => onAsk('')}>✦ Check fit with your JD</button>
         </div>
       </div>

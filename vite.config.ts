@@ -1,7 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
-import { jsonLdTag, llmsTxt, meta, notFoundPage, pagedProjects, projectPage, projectPath, sitemapXml, staticRoot } from './src/seo/render';
-import { profile } from './src/data/profile';
+import { jsonLdTag, llmsTxt, meta, notFoundPage, offerPage, pagedProjects, projectPage, projectPath, sitemapXml, staticRoot } from './src/seo/render';
+import { offer, profile } from './src/data/profile';
 
 /**
  * Bakes crawlable content into the build from src/data/profile.ts: the static
@@ -28,6 +28,7 @@ function seo(): Plugin {
     generateBundle() {
       const emit = (fileName: string, source: string) => this.emitFile({ type: 'asset', fileName, source });
       for (const p of pagedProjects) emit(`${projectPath(p)}index.html`, projectPage(p));
+      emit(`${offer.path}index.html`, offerPage());
       emit('sitemap.xml', sitemapXml(new Date().toISOString().slice(0, 10)));
       emit('llms.txt', llmsTxt());
       emit('404.html', notFoundPage());
