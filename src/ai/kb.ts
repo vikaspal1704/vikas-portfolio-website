@@ -179,12 +179,12 @@ function curatedDocs(): Doc[] {
     },
     {
       id: 'platform',
-      title: 'The white-label trading platform he took from idea to product at ViewTrade',
+      title: 'The white-label frontend trading platform he took from idea to product at ViewTrade',
       answer: [
         `Vikas took ViewTrade’s white-label trading platform from idea to product and built it full-stack.`,
         `- What it is: broker firms design their own branded web and mobile trading apps from widgets, branding and feature flags.`,
         `- Impact: 7 separate frontend codebases merged into one platform that serves 300+ advisory and retail clients.`,
-        `- His role: as an SDE he owns it end to end and guides the global team building on it. He also built the developer portal (API and Web SDK docs, onboarding guides) that makes onboarding smooth for broker firms.`,
+        `- His role: as a Software Developer-1 he owns it end to end and guides the global team building on it. He also built the developer portal (API and Web SDK docs, onboarding guides) that makes onboarding smooth for broker firms.`,
         `The internal product name and client details are confidential, so ask him directly for more.`,
       ].join('\n'),
       keywords: ['platform', 'frontend', 'front-end', 'framework', 'builder', 'workspace', 'layout', 'configurable', 'white-label', 'multi-tenant', 'viewtrade', 'created', 'built', 'scratch', 'architecture', 'micro-frontend', 'design', 'system', 'portal', 'onboarding', 'broker', 'brokers', 'widgets', 'idea', 'product'],
